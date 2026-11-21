@@ -12,6 +12,7 @@ Notes for anyone (human or coding agent) changing this repository.
 | `src/testHarness/java/` | Plain `main()` check programs outside Gradle. They open real windows, so they need a display. |
 | `.github/workflows/ci.yml` | CI: `./gradlew build` on Ubuntu with JDK 21. |
 | `.github/workflows/release.yml` | On a `v*` tag: builds the Windows zip and creates a draft release from `docs/release-notes/<version>.md`. |
+| `.claude/agents/` | Claude Code subagents: `build-runner` (Gradle build/tests, cheap model), `mkv-tester` (checks behaviour with real MKVToolNix on file copies), `convention-checker` (checks a change against this file), `release-notes-writer` (drafts plain-English notes). |
 
 ## Build
 
