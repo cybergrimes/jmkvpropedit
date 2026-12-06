@@ -127,30 +127,6 @@ public final class CommandBuilder {
         public boolean value(TrackFlag flag) {
             return Boolean.TRUE.equals(flags.get(flag));
         }
-
-        public boolean setEnabled() {
-            return sets(TrackFlag.ENABLED);
-        }
-
-        public boolean enableValue() {
-            return value(TrackFlag.ENABLED);
-        }
-
-        public boolean setDefault() {
-            return sets(TrackFlag.DEFAULT);
-        }
-
-        public boolean defaultValue() {
-            return value(TrackFlag.DEFAULT);
-        }
-
-        public boolean setForced() {
-            return sets(TrackFlag.FORCED);
-        }
-
-        public boolean forcedValue() {
-            return value(TrackFlag.FORCED);
-        }
     }
 
     /**

@@ -51,14 +51,6 @@ public class Utils {
         return OS.startsWith("windows");
     }
 
-    public static boolean isMac() {
-        return OS.startsWith("mac");
-    }
-
-    public static boolean isLinux() {
-        return OS.startsWith("linux");
-    }
-
     /* End of OS detection functions */
 
     /* Start of right-click menu code */
