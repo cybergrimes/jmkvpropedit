@@ -85,7 +85,7 @@ Only the Java modules the app uses are bundled (`--add-modules` in `build.gradle
 .\gradlew.bat build         # compile + test + assemble
 ```
 
-`src/testHarness/` holds plain `main()` check programs that run outside Gradle. They open real windows, so they need a display. They cover track management, file filters, the options file, Swing threading, repository hygiene and packaging. Compile them against `build/classes/java/main`, `build/resources/main` and the jars in `build/install/jmkvpropedit/lib`, then run each class.
+`src/testHarness/` holds plain `main()` check programs that run outside Gradle. They open real windows, so they need a display. They cover track management, file filters, the options file, Swing threading and repository hygiene. Compile them against `build/classes/java/main`, `build/resources/main` and the jars in `build/install/jmkvpropedit/lib`, then run each class.
 
 ---
 

@@ -250,15 +250,15 @@ class TrackCommandBuilderTest {
     }
 
     @Test
-    void flagMapIsCopiedAndExposedThroughTheLegacyAccessors() {
+    void flagMapIsCopiedSoLaterChangesDoNotLeakIn() {
         Map<TrackFlag, Boolean> flags = new java.util.HashMap<>(Map.of(TrackFlag.ENABLED, false));
         CommandBuilder.TrackSettings track = new CommandBuilder.TrackSettings(true, flags,
                 false, "", false, null, false, "", false, "1", "1");
         flags.put(TrackFlag.FORCED, true);
 
-        assertTrue(track.setEnabled());
-        assertFalse(track.enableValue());
-        assertFalse(track.setForced(), "later changes to the caller's map must not leak in");
+        assertTrue(track.sets(TrackFlag.ENABLED));
+        assertFalse(track.value(TrackFlag.ENABLED));
+        assertFalse(track.sets(TrackFlag.FORCED), "later changes to the caller's map must not leak in");
     }
 
     @Test

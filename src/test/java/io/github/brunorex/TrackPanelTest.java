@@ -173,11 +173,11 @@ class TrackPanelTest {
         TrackSlot slot = panel.slots().get(0);
 
         slot.chbEdit.setSelected(true);
-        slot.chbEnable.setSelected(true);
-        slot.rbNoEnable.setSelected(true); // ButtonGroup ignores deselection; pick No (as a click would)
-        slot.chbDefault.setSelected(true); // Yes stays selected
-        slot.chbForced.setSelected(true);
-        slot.rbNoForced.setSelected(true); // No (as a click would)
+        slot.flags.get(TrackFlag.ENABLED).box.setSelected(true);
+        slot.flags.get(TrackFlag.ENABLED).no.setSelected(true); // ButtonGroup ignores deselection; pick No (as a click would)
+        slot.flags.get(TrackFlag.DEFAULT).box.setSelected(true); // Yes stays selected
+        slot.flags.get(TrackFlag.FORCED).box.setSelected(true);
+        slot.flags.get(TrackFlag.FORCED).no.setSelected(true); // No (as a click would)
         slot.chbName.setSelected(true);
         slot.txtName.setText("My Audio {num}");
         slot.chbLang.setSelected(true);
@@ -193,12 +193,12 @@ class TrackPanelTest {
         assertEquals(1, settings.size());
         CommandBuilder.TrackSettings s = settings.get(0);
         assertTrue(s.edit());
-        assertTrue(s.setEnabled());
-        assertFalse(s.enableValue());
-        assertTrue(s.setDefault());
-        assertTrue(s.defaultValue());
-        assertTrue(s.setForced());
-        assertFalse(s.forcedValue());
+        assertTrue(s.sets(TrackFlag.ENABLED));
+        assertFalse(s.value(TrackFlag.ENABLED));
+        assertTrue(s.sets(TrackFlag.DEFAULT));
+        assertTrue(s.value(TrackFlag.DEFAULT));
+        assertTrue(s.sets(TrackFlag.FORCED));
+        assertFalse(s.value(TrackFlag.FORCED));
         assertTrue(s.setName());
         assertEquals("My Audio {num}", s.name());
         assertFalse(s.removeName());
@@ -238,22 +238,22 @@ class TrackPanelTest {
         panel.addTrack();
         TrackSlot slot = panel.slots().get(0);
 
-        assertFalse(slot.chbEnable.isEnabled());
+        assertFalse(slot.flags.get(TrackFlag.ENABLED).box.isEnabled());
         assertFalse(slot.txtName.isEnabled());
 
         click(slot.chbEdit);
 
         assertTrue(slot.chbEdit.isSelected());
-        assertTrue(slot.chbEnable.isEnabled());
-        assertTrue(slot.chbDefault.isEnabled());
-        assertTrue(slot.chbForced.isEnabled());
+        assertTrue(slot.flags.get(TrackFlag.ENABLED).box.isEnabled());
+        assertTrue(slot.flags.get(TrackFlag.DEFAULT).box.isEnabled());
+        assertTrue(slot.flags.get(TrackFlag.FORCED).box.isEnabled());
         assertTrue(slot.chbName.isEnabled());
         assertTrue(slot.chbLang.isEnabled());
         assertTrue(slot.chbExtra.isEnabled());
         // sub-controls stay off until their own checkbox fires
         assertFalse(slot.txtName.isEnabled());
         assertFalse(slot.chbNumb.isEnabled());
-        assertFalse(slot.rbYesEnable.isEnabled());
+        assertFalse(slot.flags.get(TrackFlag.ENABLED).yes.isEnabled());
         assertFalse(slot.cbLang.isEnabled());
         assertFalse(slot.txtExtra.isEnabled());
 
@@ -266,9 +266,9 @@ class TrackPanelTest {
         assertTrue(slot.txtNumbPad.isEnabled());
         assertTrue(slot.lblNumbExplain.isEnabled());
 
-        click(slot.chbEnable);
-        assertTrue(slot.rbYesEnable.isEnabled());
-        assertTrue(slot.rbNoEnable.isEnabled());
+        click(slot.flags.get(TrackFlag.ENABLED).box);
+        assertTrue(slot.flags.get(TrackFlag.ENABLED).yes.isEnabled());
+        assertTrue(slot.flags.get(TrackFlag.ENABLED).no.isEnabled());
 
         click(slot.chbLang);
         assertTrue(slot.cbLang.isEnabled());
@@ -280,14 +280,14 @@ class TrackPanelTest {
         click(slot.chbEdit);
 
         assertFalse(slot.chbEdit.isSelected());
-        assertFalse(slot.chbEnable.isEnabled());
+        assertFalse(slot.flags.get(TrackFlag.ENABLED).box.isEnabled());
         assertFalse(slot.chbName.isEnabled());
         assertFalse(slot.txtName.isEnabled());
         assertFalse(slot.chbNumb.isEnabled());
         assertFalse(slot.txtNumbStart.isEnabled());
         assertFalse(slot.txtNumbPad.isEnabled());
-        assertFalse(slot.rbYesEnable.isEnabled());
-        assertFalse(slot.rbNoDef.isEnabled());
+        assertFalse(slot.flags.get(TrackFlag.ENABLED).yes.isEnabled());
+        assertFalse(slot.flags.get(TrackFlag.DEFAULT).no.isEnabled());
         assertFalse(slot.cbLang.isEnabled());
         assertFalse(slot.txtExtra.isEnabled());
     }

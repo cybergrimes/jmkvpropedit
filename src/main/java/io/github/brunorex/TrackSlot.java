@@ -65,17 +65,6 @@ public final class TrackSlot {
     /** Every flag's controls, in {@link TrackFlag} order. */
     final Map<TrackFlag, FlagControls> flags = new EnumMap<>(TrackFlag.class);
 
-    // Shortcuts to the original three flags (kept for existing callers).
-    final JCheckBox chbEnable;
-    final JRadioButton rbYesEnable;
-    final JRadioButton rbNoEnable;
-    final JCheckBox chbDefault;
-    final JRadioButton rbYesDef;
-    final JRadioButton rbNoDef;
-    final JCheckBox chbForced;
-    final JRadioButton rbYesForced;
-    final JRadioButton rbNoForced;
-
     final JCheckBox chbName = new JCheckBox("Track name:");
     final JTextField txtName = new JTextField();
     final JCheckBox chbRemoveName = new JCheckBox("Remove name");
@@ -106,16 +95,6 @@ public final class TrackSlot {
         for (TrackFlag flag : TrackFlag.values()) {
             flags.put(flag, new FlagControls(flag));
         }
-
-        chbEnable = flags.get(TrackFlag.ENABLED).box;
-        rbYesEnable = flags.get(TrackFlag.ENABLED).yes;
-        rbNoEnable = flags.get(TrackFlag.ENABLED).no;
-        chbDefault = flags.get(TrackFlag.DEFAULT).box;
-        rbYesDef = flags.get(TrackFlag.DEFAULT).yes;
-        rbNoDef = flags.get(TrackFlag.DEFAULT).no;
-        chbForced = flags.get(TrackFlag.FORCED).box;
-        rbYesForced = flags.get(TrackFlag.FORCED).yes;
-        rbNoForced = flags.get(TrackFlag.FORCED).no;
 
         lblNumbExplain = new JLabel(
                 "      Add {num} to the name (e.g. \"" + type.nameExample()
@@ -271,7 +250,7 @@ public final class TrackSlot {
     /** Wires the enable/disable dance, one copy for every track type. */
     private void wireListeners() {
         chbEdit.addActionListener(e -> {
-            boolean state = chbDefault.isEnabled();
+            boolean state = flags.get(TrackFlag.DEFAULT).box.isEnabled();
 
             for (FlagControls f : flags.values()) {
                 f.box.setEnabled(!state);
